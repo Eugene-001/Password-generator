@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Password Generator</title>
     <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+</head>
 <body class="whole-body bg-sky-900 flex justify-center items-center min-h-screen">
     
     <div class="password-container bg-white w-[400px] p-6 rounded-lg">
@@ -29,45 +30,45 @@
         </div>
 
         <div class="button-div">
-            <button onclick="createPassword()" id="button" class="button bg-green-600 px-4 py-2 rounded-lg text-white mt-2 w-full mt-4">Generate Password</button>
+            <button onclick="createPassword ()" id="button" class="button bg-green-600 px-4 py-2 rounded-lg text-white mt-2 w-full mt-4">Generate Password</button>
         </div>
     </div>
 
 
     <script>
 
-        const passwordBox = document.getElementById("password");
-        const length = 12;
-        const button = document.getElementById("button");
+       const passwordBox = document.getElementById("password");
+    
+       const length = 12;
+       const button = document.getElementById("button");
 
-        const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        const lowerCase = "abcdefghijklmnopqrstuvwxyz";
-        const numbers = "0123456789";
-        const symbols = "!@#$%^&*()_+~`|}{[]:;<>.,?/ -=";
+       const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+       const lowerCase = "abcdefghijklmnopqrstuvwxyz";
+       const numbers = "0123456789";
+       const symbols = "!@#$%^&*()";
 
         const allChars = upperCase + lowerCase + numbers + symbols;
 
-        function createPassword () {
-            let password = "";
-            password += upperCase [Math.floor(Math.random() * upperCase.length)];
-            password += lowerCase [Math.floor(Math.random() * lowerCase.length)];
-            password += numbers [Math.floor(Math.random() * numbers.length)];
-            password += symbols [Math.floor(Math.random() * symbols.length)];
+       function  createPassword () {
 
+        let password = "";
+        password += upperCase[Math.floor(Math.random() * upperCase.length)];
+        password += lowerCase [Math.floor(Math.random() * lowerCase.length)];
+        password += numbers [Math.floor(Math.random() * numbers.length)];
+        password += symbols [Math.floor(Math.random() * symbols.length)];
 
-            while (length > password.length){
-                 password += allChars [Math.floor(Math.random() * allChars.length)];
-            }
-
-            passwordBox.value = password;
+        while (password.length < length) {
+            password += allChars [Math.floor(Math.random() * allChars.length)]
         }
 
+        passwordBox.value = password;
+       }
 
-        function copyPassword() {
-            passwordBox.select();
-            document.execCommand("copy");
-        }
+       function copyPassword() {
+        passwordBox.select();
+        document.execCommand("copy");
+       }
+
     </script>
 </body>
 </html>
-
